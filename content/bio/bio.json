@@ -1,0 +1,67 @@
+{
+  "header": {
+    "preTitle": "Bio Data",
+    "title": "Siddesh Bagare",
+    "subTitle": "Software engineer by profession, charcoal artist at heart, proudly Maharashtrian"
+  },
+  "photosTitle": "Photographs",
+  "_note": "Write real values as plain text. Only write a value in [square brackets] while it is still a placeholder: bracketed text is shown dimmed on the page.",
+  "groups": [
+    {
+      "title": "Personal Details",
+      "icon": "user",
+      "fields": [
+        { "label": "Full Name", "value": "Siddesh Sanjay Bagare" },
+        { "label": "Date of Birth", "value": "07 October 1999" },
+        { "label": "Birth Place", "value": "Pune, Maharashtra" },
+        { "label": "Height", "value": "5 ft 6 in" }
+      ]
+    },
+    {
+      "title": "Religion & Horoscope",
+      "icon": "star",
+      "fields": [
+        { "label": "Religion / Caste", "value": "[Religion / Caste]" },
+        { "label": "Rashi / Nakshatra / Gotra", "value": "[Rashi / Nakshatra / Gotra]" }
+      ]
+    },
+    {
+      "title": "Career & Education",
+      "icon": "graduation-cap",
+      "fields": [
+        {
+          "label": "Company / Organization",
+          "value": "Senior Software Engineer, IncubXperts TechnoConsulting Pvt Ltd"
+        },
+        { "label": "Education", "value": "Master of Science (Computer Science), Savitribai Phule Pune University" }
+        
+      ]
+    },
+    {
+      "title": "Family Background",
+      "icon": "people-roof",
+      "fields": [
+        { "label": "Family Details", "value": "[Father, Mother, Siblings]" },
+        { "label": "Native Place", "value": "[Town / Village, District]" }
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "url": "https://siddesh-bagare-portfolio.s3.ap-south-1.amazonaws.com/root/profile/SiddeshBagare.webp",
+      "alt": "Portrait photo of Siddesh Bagare"
+    },
+    {
+      "url": "https://siddesh-bagare-portfolio.s3.ap-south-1.amazonaws.com/root/sketches/ChhatrapatiShivajiMaharaj.webp",
+      "alt": "Charcoal sketch of Chhatrapati Shivaji Maharaj by Siddesh Bagare"
+    },
+    {
+      "url": "https://siddesh-bagare-portfolio.s3.ap-south-1.amazonaws.com/root/sketches/Tiger.webp",
+      "alt": "Charcoal sketch of a tiger by Siddesh Bagare"
+    }
+  ],
+  "backLink": {
+    "title": "Want to know more about me?",
+    "url": "/"
+  }
+}

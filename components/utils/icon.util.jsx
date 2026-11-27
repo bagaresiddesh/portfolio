@@ -18,7 +18,14 @@ import {
   faCreditCard,
   faPlug,
   faShieldHalved,
-  faCertificate
+  faCertificate,
+  faIdCard,
+  faImages,
+  faArrowLeft,
+  faUser,
+  faStar,
+  faGraduationCap,
+  faPeopleRoof
 } from '@fortawesome/free-solid-svg-icons'
 import {
   faGithub,
@@ -41,6 +48,13 @@ library.add(
   faPlug,
   faShieldHalved,
   faCertificate,
+  faIdCard,
+  faImages,
+  faArrowLeft,
+  faUser,
+  faStar,
+  faGraduationCap,
+  faPeopleRoof,
   faGithub,
   faLinkedin,
   faInstagram
