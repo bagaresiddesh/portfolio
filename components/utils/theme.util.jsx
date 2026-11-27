@@ -34,7 +34,9 @@ export default function SetTheme () {
   }
 
   const defaultTheme = () => {
-    const themeLocalStorage = localStorage.getItem('theme')
+    const storedTheme = localStorage.getItem('theme')
+    const themeLocalStorage =
+      storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : null
     const themeSystem = window.matchMedia('(prefers-color-scheme: dark)')
       .matches
       ? 'dark'
@@ -854,6 +856,7 @@ export default function SetTheme () {
       <Script id='theme.util.jsx' strategy='beforeInteractive'>
         {`
 				let themeLocalStorage = localStorage.getItem('theme')
+				if (themeLocalStorage !== 'light' && themeLocalStorage !== 'dark') themeLocalStorage = null
 				let themeSystem       = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 				document.querySelector(':root').dataset.theme = themeLocalStorage ?? themeSystem
 				`}

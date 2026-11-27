@@ -12,7 +12,7 @@ export default function Footer () {
             <div className={css.socialList}>
               {content.social.map(({ url, icon }, index) => {
                 return (
-                  <a key={index} href={url} rel='noreferrer' target='_blank'>
+                  <a key={index} href={url} rel='noopener noreferrer' target='_blank'>
                     {icon == 'envelope' && <Icon icon={['fas', icon]} />}
                     {icon != 'envelope' && <Icon icon={['fab', icon]} />}
                   </a>

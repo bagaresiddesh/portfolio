@@ -31,7 +31,11 @@ export default function Career () {
             </span>
             <div className={career.companyHeader}>
               <h4 className={career.companyName}>
-                <Link href={'https://incubxperts.com/'} target='_blank'>
+                <Link
+                  href={'https://incubxperts.com/'}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                >
                   Incubxperts TechnoConsulting Pvt Ltd
                 </Link>
               </h4>

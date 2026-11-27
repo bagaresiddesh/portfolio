@@ -70,7 +70,12 @@ export default function Hero () {
             className={`button ${button.primary}`}
             onClick={
               content.buttons.primary.url
-                ? () => window.open(content.buttons.primary.url, '_blank')
+                ? () =>
+                  window.open(
+                    content.buttons.primary.url,
+                    '_blank',
+                    'noopener,noreferrer'
+                  )
                 : null
             }
           >
@@ -80,7 +85,12 @@ export default function Hero () {
             className={`button ${button.secondary} leaveSite`}
             onClick={
               content.buttons.secondary.url
-                ? () => window.open(content.buttons.secondary.url, '_blank')
+                ? () =>
+                  window.open(
+                    content.buttons.secondary.url,
+                    '_blank',
+                    'noopener,noreferrer'
+                  )
                 : null
             }
           >
