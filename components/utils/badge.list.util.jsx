@@ -10,6 +10,11 @@ import Icon from '../utils/icon.util.jsx'
  */
 import badges from '../../styles/blocks/badges.module.scss'
 
+// Brand icons are self-hosted (copied from Iconify's `logos` and `simple-icons`
+// sets) so they never depend on a third-party server at runtime.
+// Add a new one with: npm run icon -- <logos|simple-icons> <name>
+const ICONS_PATH = '/img/icons'
+
 export default function Badges ({ list, block, color, fullContainer }) {
   const controls = useAnimation()
   const { ref, inView } = useInView({
@@ -64,7 +69,7 @@ export default function Badges ({ list, block, color, fullContainer }) {
       animate={controls}
       whileHover='hover'
     >
-      {list?.map(({ key, name, type, mono, src }) => {
+      {list?.map(({ key, name, type, mono, src, size }) => {
         return (
           <m.li
             key={name}
@@ -78,6 +83,7 @@ export default function Badges ({ list, block, color, fullContainer }) {
               color={color}
               mono={mono}
               src={src}
+              size={size}
             />
             <span className={badges.title}>{name}</span>
           </m.li>
@@ -92,17 +98,20 @@ export default function Badges ({ list, block, color, fullContainer }) {
  * theme color as the devicon / Font Awesome badges (--icon-bright),
  * so mono icons match across every badge group and theme.
  */
-function MonoIcon ({ src }) {
+function MonoIcon ({ src, size }) {
   return (
     <span
       className='mono'
       aria-hidden='true'
-      style={{ '--mono-icon-url': `url("${src}")` }}
+      style={{
+        '--mono-icon-url': `url("${src}")`,
+        ...(size && { width: size, height: size })
+      }}
     />
   )
 }
 
-function IconModule ({ iconKey, iconType, color, mono, src }) {
+function IconModule ({ iconKey, iconType, color, mono, src, size }) {
   let colored = 'colored'
   if (color === false) {
     colored = ''
@@ -117,19 +126,25 @@ function IconModule ({ iconKey, iconType, color, mono, src }) {
     case 'devicon':
       return <i className={`devicon-${iconKey}-plain ${colored}`} />
     case 'si':
-      return <MonoIcon src={`https://api.iconify.design/simple-icons/${iconKey}.svg`} />
+      return (
+        <MonoIcon
+          src={`${ICONS_PATH}/simple-icons/${iconKey}.svg`}
+          size={size}
+        />
+      )
     case 'logos':
       // Colored logo by default; `mono` renders it as a single-color glyph
       if (mono) {
         return (
           <MonoIcon
-            src={src || `https://api.iconify.design/logos/${iconKey}.svg`}
+            src={src || `${ICONS_PATH}/logos/${iconKey}.svg`}
+            size={size}
           />
         )
       }
       return (
         <img
-          src={`https://api.iconify.design/logos/${iconKey}.svg`}
+          src={`${ICONS_PATH}/logos/${iconKey}.svg`}
           alt=''
           width={16}
           height={16}

@@ -5,7 +5,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "jest --watch",
-    "export": "next export"
+    "export": "next export",
+    "icon": "node scripts/fetch-icon.js"
   },
   "dependencies": {
     "@fontsource/fira-code": "^4.5.12",

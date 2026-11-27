@@ -11,13 +11,12 @@ import { Html, Head, Main, NextScript } from 'next/document'
  * Allowed third parties:
  * - Microsoft Clarity analytics (*.clarity.ms, c.bing.com)
  * - Portfolio images on S3
- * - Iconify icon API (badge icons)
  */
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://*.clarity.ms https://c.bing.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://siddesh-bagare-portfolio.s3.ap-south-1.amazonaws.com https://api.iconify.design https://*.clarity.ms https://c.bing.com",
+  "img-src 'self' data: blob: https://siddesh-bagare-portfolio.s3.ap-south-1.amazonaws.com https://*.clarity.ms https://c.bing.com",
   "font-src 'self' data:",
   "connect-src 'self' https://*.clarity.ms https://c.bing.com",
   "manifest-src 'self'",
