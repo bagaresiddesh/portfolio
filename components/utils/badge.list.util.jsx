@@ -64,7 +64,7 @@ export default function Badges ({ list, block, color, fullContainer }) {
       animate={controls}
       whileHover='hover'
     >
-      {list?.map(({ key, name, type }) => {
+      {list?.map(({ key, name, type, mono, src }) => {
         return (
           <m.li
             key={name}
@@ -72,7 +72,13 @@ export default function Badges ({ list, block, color, fullContainer }) {
             //Animations
             variants={item}
           >
-            <IconModule iconKey={key} iconType={type} color={color} />
+            <IconModule
+              iconKey={key}
+              iconType={type}
+              color={color}
+              mono={mono}
+              src={src}
+            />
             <span className={badges.title}>{name}</span>
           </m.li>
         )
@@ -81,7 +87,22 @@ export default function Badges ({ list, block, color, fullContainer }) {
   )
 }
 
-function IconModule ({ iconKey, iconType, color }) {
+/**
+ * Single-color icon: the SVG is used as a mask and filled with the same
+ * theme color as the devicon / Font Awesome badges (--icon-bright),
+ * so mono icons match across every badge group and theme.
+ */
+function MonoIcon ({ src }) {
+  return (
+    <span
+      className='mono'
+      aria-hidden='true'
+      style={{ '--mono-icon-url': `url("${src}")` }}
+    />
+  )
+}
+
+function IconModule ({ iconKey, iconType, color, mono, src }) {
   let colored = 'colored'
   if (color === false) {
     colored = ''
@@ -95,6 +116,25 @@ function IconModule ({ iconKey, iconType, color }) {
       return <Icon icon={[iconType, iconKey]} />
     case 'devicon':
       return <i className={`devicon-${iconKey}-plain ${colored}`} />
+    case 'si':
+      return <MonoIcon src={`https://api.iconify.design/simple-icons/${iconKey}.svg`} />
+    case 'logos':
+      // Colored logo by default; `mono` renders it as a single-color glyph
+      if (mono) {
+        return (
+          <MonoIcon
+            src={src || `https://api.iconify.design/logos/${iconKey}.svg`}
+          />
+        )
+      }
+      return (
+        <img
+          src={`https://api.iconify.design/logos/${iconKey}.svg`}
+          alt=''
+          width={16}
+          height={16}
+        />
+      )
     default:
       return ''
   }

@@ -36,11 +36,25 @@ $background: --background-dim2;
     color: var(--primary-dim);
 
     i,
-    svg {
+    svg,
+    img {
       display: flex;
       justify-content: center;
       align-items: center;
       margin-right: 0.7rem;
+    }
+
+    // Single-color icons (Simple Icons / mono logos) use the SVG as a mask
+    // and take the same color as the devicon & Font Awesome badges
+    :global(.mono) {
+      display: inline-block;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      margin-right: 0.7rem;
+      background-color: var(--icon-bright);
+      -webkit-mask: var(--mono-icon-url) center / contain no-repeat;
+      mask: var(--mono-icon-url) center / contain no-repeat;
     }
 
     i {
