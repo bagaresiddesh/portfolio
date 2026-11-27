@@ -20,7 +20,7 @@ npm run dev
 
 ### Project Structure
 
-- `pages/` — Next.js routes (Home, Projects, Case Studies)
+- `pages/` — Next.js routes: Home
 - `components/` — Reusable UI blocks, sections, layout, and utilities
 - `content/` — JSON-driven content for each section
 - `styles/` — SCSS modules and global styles
